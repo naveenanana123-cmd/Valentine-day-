@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever My Ram ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',cursive;
+background:linear-gradient(180deg,#ffc1da,#ff8fc0,#ff5c9e);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* Romantic glow overlay */
+body::before{
+content:"";
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:radial-gradient(circle at center,rgba(255,255,255,0.35),transparent 70%);
+z-index:-1;
+}
+
+/* Stars */
+.star{
+position:fixed;
+width:3px;height:3px;
+background:white;
+border-radius:50%;
+opacity:0.7;
+animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+/* Sections */
+.section{
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+width:100%;
+height:100vh;
+padding:25px;
+}
+
+button{
+padding:12px 26px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4f8b;
+font-weight:bold;
+margin-top:20px;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 18px rgba(255,255,255,0.9);
+transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+
+/* Falling hearts */
+.heart{
+position:fixed;
+font-size:32px;
+animation:fall linear forwards;
+cursor:pointer;
+}
+@keyframes fall{
+to{transform:translateY(110vh);opacity:0;}
+}
+
+/* Fireworks */
+.firework{
+position:fixed;
+width:6px;height:6px;
+background:white;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+from{transform:scale(1);opacity:1;}
+to{transform:scale(15);opacity:0;}
+}
+
+/* Custom Popup */
+#popup{
+position:fixed;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#ff4f8b;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+display:none;
+flex-direction:column;
+align-items:center;
+z-index:1000;
+animation:fadeIn 0.5s ease;
+}
+@keyframes fadeIn{
+from{opacity:0;transform:translate(-50%,-60%);}
+to{opacity:1;transform:translate(-50%,-50%);}
+}
+
+h1,h2{margin-bottom:15px;}
+p{max-width:400px;line-height:1.6;font-size:18px;}
+</style>
+</head>
+
+<body>
+
+<!-- Stars -->
+<script>
+for(let i=0;i<70;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.top=Math.random()*100+"vh";
+s.style.left=Math.random()*100+"vw";
+document.body.appendChild(s);
+}
+</script>
+
+<!-- Popup -->
+<div id="popup">
+<p>I know your answer… you have no option 😌❤️</p>
+<button onclick="closePopup()">OK</button>
+</div>
+
+<div id="intro" class="section" style="display:flex;">
+<h1>Start Surprise 💗</h1>
+<button onclick="startGame()">Start</button>
+</div>
+
+<div id="game" class="section">
+<h2>Catch 5 Hearts 💕</h2>
+<p id="score">0 / 5</p>
+</div>
+
+<div id="countdownSec" class="section">
+<h2>Countdown to March 6 💍</h2>
+<p id="countdown"></p>
+<button onclick="ramQ()">Continue</button>
+</div>
+
+<div id="ram" class="section">
+<h2>Will you be Ram for your Sita? 🌸</h2>
+<button onclick="valQ()">YES</button>
+</div>
+
+<div id="val" class="section">
+<h2>Will you be my Valentine? 💘</h2>
+<button onclick="showPopup()">YES</button>
+</div>
+
+<div id="forever" class="section">
+<h1>From March 6,<br>You are my Ram forever ❤️</h1>
+<button onclick="startLetter()">Read Our Story</button>
+</div>
+
+<div id="letter" class="section">
+<h2>Our Love Story 💞</h2>
+<p id="loveText"></p>
+<button onclick="secret()">Open Secret Letter</button>
+</div>
+
+<div id="secretSec" class="section">
+<h2>Secret Sita Message 🌺</h2>
+<p id="secretText"></p>
+</div>
+
+<script>
+let score=0;
+
+function show(id){
+document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="flex";
+}
+
+function startGame(){
+show("game");
+let interval=setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*90+"vw";
+heart.style.animationDuration=(3+Math.random()*2)+"s";
+heart.onclick=function(){
+score++;
+document.getElementById("score").innerText=score+" / 5";
+heart.remove();
+if(score>=5){
+clearInterval(interval);
+setTimeout(startCountdown,500);
+}
+};
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},600);
+}
+
+function startCountdown(){
+show("countdownSec");
+let target=new Date("March 6, 2026 00:00:00").getTime();
+let timer=setInterval(()=>{
+let now=new Date().getTime();
+let dist=target-now;
+let days=Math.floor(dist/(1000*60*60*24));
+document.getElementById("countdown").innerText=days+" days to forever ❤️";
+if(dist<0){
+clearInterval(timer);
+document.getElementById("countdown").innerText="Today is our forever 💍";
+}
+},1000);
+}
+
+function ramQ(){ show("ram"); }
+function valQ(){ show("val"); }
+
+function showPopup(){
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+show("forever");
+fireworks();
+}
+
+function typeWriter(text,element){
+element.innerHTML="";
+let i=0;
+function typing(){
+if(i<text.length){
+element.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,35);
+}
+}
+typing();
+}
+
+function startLetter(){
+show("letter");
+let text="When an introvert met an extrovert, life found balance between calm, peace and chaos. Your silence and my words fit perfectly. Our love story is written by destiny, and God made this happen for both of us.";
+typeWriter(text,document.getElementById("loveText"));
+}
+
+function secret(){
+show("secretSec");
+let text="My dear Ram (Anil), in a world of Ravanas, God gave me my Ram. Forever your Sita. And yes… I love you ❤️";
+typeWriter(text,document.getElementById("secretText"));
+massiveFireworks();
+}
+
+function fireworks(){
+for(let i=0;i<30;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.top=Math.random()*100+"vh";
+f.style.left=Math.random()*100+"vw";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+function massiveFireworks(){
+setInterval(()=>fireworks(),1500);
+}
+</script>
+
+</body>
+</html>
